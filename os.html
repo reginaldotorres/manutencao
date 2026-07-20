@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Portal do Manutentor</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI,Arial,sans-serif;
+}
+
+body{
+
+    background:#eceff1;
+    padding:20px;
+
+}
+
+.container{
+
+    max-width:900px;
+    margin:auto;
+    background:white;
+    border-radius:8px;
+    box-shadow:0 0 15px rgba(0,0,0,.15);
+    overflow:hidden;
+
+}
+
+.header{
+
+    background:#0d47a1;
+    color:white;
+    padding:18px;
+    font-size:24px;
+    font-weight:bold;
+
+}
+
+.content{
+
+    padding:20px;
+
+}
+
+.grid{
+
+    display:grid;
+    grid-template-columns:160px 1fr;
+    gap:10px;
+    margin-bottom:10px;
+
+}
+
+.label{
+
+    font-weight:bold;
+    color:#0d47a1;
+
+}
+
+.value{
+
+    background:#f5f5f5;
+    padding:6px;
+    border-radius:4px;
+
+}
+
+textarea{
+
+    width:100%;
+    height:130px;
+    resize:vertical;
+    padding:10px;
+    font-size:15px;
+
+}
+
+input{
+
+    width:100%;
+    padding:10px;
+    font-size:15px;
+
+}
+
+.section{
+
+    margin-top:25px;
+
+}
+
+button{
+
+    width:100%;
+    padding:18px;
+    margin-top:25px;
+    background:#2e7d32;
+    color:white;
+    border:none;
+    border-radius:5px;
+    font-size:18px;
+    cursor:pointer;
+
+}
+
+button:hover{
+
+    background:#1b5e20;
+
+}
+
+.footer{
+
+    text-align:center;
+    margin-top:15px;
+    color:#666;
+
+}
+
+@media(max-width:700px){
+
+.grid{
+
+grid-template-columns:1fr;
+
+}
+
+.label{
+
+margin-top:8px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+
+🔧 Atendimento de Manutenção
+
+</div>
+
+<div class="content">
+
+<div class="grid">
+
+<div class="label">Chamado</div>
+<div class="value" id="chamado">20260677</div>
+
+<div class="label">Solicitante</div>
+<div class="value" id="solicitante">REGINALDO C. TORRES JR</div>
+
+<div class="label">Empresa</div>
+<div class="value" id="empresa">NÚCLEO LIGAS</div>
+
+<div class="label">Área</div>
+<div class="value" id="area">COMINUIÇÃO</div>
+
+<div class="label">Equipamento</div>
+<div class="value" id="equipamento">GAPÃO</div>
+
+<div class="label">TAG</div>
+<div class="value" id="tag">---</div>
+
+<div class="label">Local</div>
+<div class="value" id="local">GALPÃO</div>
+
+<div class="label">Prioridade</div>
+<div class="value" id="prioridade">NORMAL</div>
+
+<div class="label">Descrição</div>
+
+<div class="value" id="descricao">
+
+Foi conversado em reunião a ideia de realizar a proteção dos botões de acionamento para facilitar a limpeza e manutenção.
+
+</div>
+
+</div>
+
+<div class="section">
+
+<h3>Descrição da Falha</h3>
+
+<textarea
+id="descricaoFalha"
+placeholder="Descreva a falha encontrada..."></textarea>
+
+</div>
+
+<div class="section">
+
+<h3>Componente</h3>
+
+<input
+id="componente"
+type="text"
+placeholder="Informe o componente">
+
+</div>
+
+<button onclick="finalizar()">
+
+✔ FINALIZAR MANUTENÇÃO
+
+</button>
+
+<div class="footer">
+
+Portal de Manutenção
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function finalizar(){
+
+let descricao=document.getElementById("descricaoFalha").value;
+
+let componente=document.getElementById("componente").value;
+
+if(descricao==""){
+
+alert("Informe a descrição da falha.");
+
+return;
+
+}
+
+if(componente==""){
+
+alert("Informe o componente.");
+
+return;
+
+}
+
+alert("Na próxima etapa enviaremos estes dados ao Power Automate.");
+
+}
+
+</script>
+
+</body>
+
+</html>
